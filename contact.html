@@ -7,17 +7,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
- 
   <!-- Favicon & Mobile Home Screen Icons -->
   <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/magnolia-bark-logo.png" sizes="16x16" href="favicon-16x16.png">
-  <link rel="icon" type="image/magnolia-bark-logo.png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
- 
 
   <title>Contact &amp; Appointments | Magnolia Bark Clinic — New Orleans, LA</title>
-  <!-- Removed the word "secure" from the description: don't advertise security
-       until the form posts to a HIPAA-appropriate endpoint. -->
   <meta name="description" content="Schedule an in-clinic visit in Algiers or a mobile home visit across Greater New Orleans. Call Magnolia Bark Clinic at (504) 875-6629 or submit an online appointment request.">
   <link rel="canonical" href="https://magnoliabark.org/contact.html">
 
@@ -49,7 +45,6 @@
   </script>
 
   <link rel="stylesheet" href="css/style.css">
-  <!-- NEW: styles for the privacy / storage notice (load after style.css) -->
   <link rel="stylesheet" href="css/privacy-notice.css">
 
   <script type="application/ld+json">
@@ -70,14 +65,7 @@
   <div id="a11y-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ======================================================================
-       NEW: PRIVACY & STORAGE NOTICE
-       - Hidden by default; JS/app.js shows it on a first visit.
-       - Placed early in the DOM so keyboard users reach it quickly, even
-         though CSS pins it to the bottom of the screen.
-       - It is NOT a modal: it never blocks the page or traps focus.
-       - KEEP THE WORDING TRUE. If you ever add analytics, ads, or a chat
-         widget, update this text (and think about consent) before launch.
-       - Copy this whole block onto every page, plus the footer button below.
+       PRIVACY & STORAGE NOTICE
        ====================================================================== -->
   <section id="privacy-notice" class="privacy-notice" aria-labelledby="privacy-notice-title" tabindex="-1" hidden>
     <div class="privacy-notice__inner">
@@ -112,7 +100,6 @@
     </div>
   </section>
 
-
   <!-- ======================================================================
        UTILITY BAR: clinic phone, hours, text-size controls
        ====================================================================== -->
@@ -135,13 +122,12 @@
     </div>
   </div>
 
-
   <!-- ======================================================================
        SITE HEADER: logo, mobile menu button, primary navigation
        ====================================================================== -->
   <header class="site-header">
     <div class="site-header__inner">
-       <a href="contact.html" class="brand" aria-label="Magnolia Bark Clinic — Wound Consultants Home">
+      <a href="index.html" class="brand" aria-label="Magnolia Bark Clinic — Wound Consultants Home">
         <img
           src="img/magnolia-bark-logo.png"
           alt="Magnolia Bark Clinic Logo"
@@ -222,13 +208,12 @@
     </div>
   </header>
 
-
   <!-- ======================================================================
        MAIN CONTENT
        ====================================================================== -->
   <main id="main-content">
 
-    <!-- ---------- Page banner ---------- -->
+    <!-- Page banner -->
     <section class="page-banner" aria-labelledby="contact-heading">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -244,12 +229,11 @@
       </div>
     </section>
 
-
-    <!-- ---------- Two columns: clinic info (left) + form (right) ---------- -->
+    <!-- Two columns: clinic info (left) + form (right) -->
     <section id="appointment-section" class="section" aria-labelledby="form-section-heading">
       <div class="container split-grid" style="grid-template-columns: 0.9fr 1.25fr;">
 
-        <!-- ===== LEFT COLUMN: address, hours, referrals ===== -->
+        <!-- LEFT COLUMN: address, hours, referrals -->
         <div>
           <div class="clinician-box" style="margin-bottom: 24px;">
             <p class="clinician-box__role">Algiers Outpatient Clinic</p>
@@ -289,22 +273,16 @@
             </div>
           </div>
         </div>
-        <!-- ===== /LEFT COLUMN ===== -->
 
-
-        <!-- ===== RIGHT COLUMN: appointment request form ===== -->
+        <!-- RIGHT COLUMN: appointment request form -->
         <div class="form-card">
           <span class="eyebrow eyebrow--light-bg">Online Intake</span>
           <h2 id="form-section-heading" class="section-header__title" style="font-size: 1.75rem;">
             Request an Appointment or Home Visit
           </h2>
           <p style="color: var(--text-on-light-secondary); margin-bottom: 20px;">
-            Fields marked with an asterisk (<span class="required-mark">*</span>) are required. Our care coordinator responds within one business day.
+            Fields marked with an asterisk (<span class="required-mark">*</span>) are required. Our care coordinator responds by phone within one business day.
           </p>
-
-          <!-- ---- Status banners (all start hidden; app.js shows one at a time) ----
-               tabindex="-1" lets JS move keyboard focus to them.
-               Each ID must exist ONLY ONCE on the page. -->
 
           <!-- Validation problems, each with a jump link to its field -->
           <div id="form-error-summary" class="alert-banner alert-banner--error" role="alert" tabindex="-1" hidden>
@@ -328,15 +306,8 @@
             </p>
           </div>
 
-
-          <!-- ---- The form ----
-               novalidate       = our accessible error summary replaces browser popups
-               name="..."       = REQUIRED on every field, or FormData skips it
-               aria-describedby = ties hints/errors to their input for screen readers -->
           <form id="appointment-form" novalidate aria-labelledby="form-section-heading">
-
-            <!-- Honeypot spam trap: invisible to people and screen readers.
-                 Bots fill it in; app.js silently drops those submissions. -->
+            <!-- Honeypot spam trap: invisible to people and screen readers -->
             <div style="position: absolute; left: -9999px;" aria-hidden="true">
               <label>Leave this field empty
                 <input type="text" name="website" tabindex="-1" autocomplete="off">
@@ -344,82 +315,56 @@
             </div>
 
             <div class="form-grid">
-
-              <!-- ======== SECTION A: NAME ======== -->
+              <!-- Contact Details (Phone Only) -->
               <div class="form-group">
-                <label for="first-name" class="form-label">
-                  First Name <span class="required-mark" aria-hidden="true">*</span>
+                <label for="full-name" class="form-label">
+                  Patient or Referrer Full Name <span class="required-mark" aria-hidden="true">*</span>
                 </label>
-                <input type="text" id="first-name" name="firstName" class="form-control"
-                       autocomplete="given-name" required aria-required="true"
-                       aria-describedby="error-first-name">
-                <span id="error-first-name" class="field-error" aria-live="polite"></span>
+                <input
+                  type="text"
+                  id="full-name"
+                  name="fullName"
+                  class="form-control"
+                  autocomplete="name"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-full-name"
+                >
+                <span id="error-full-name" class="field-error" aria-live="polite"></span>
               </div>
 
               <div class="form-group">
-                <label for="last-name" class="form-label">
-                  Last Name <span class="required-mark" aria-hidden="true">*</span>
+                <label for="phone" class="form-label">
+                  Best Contact Phone Number <span class="required-mark" aria-hidden="true">*</span>
                 </label>
-                <input type="text" id="last-name" name="lastName" class="form-control"
-                       autocomplete="family-name" required aria-required="true"
-                       aria-describedby="error-last-name">
-                <span id="error-last-name" class="field-error" aria-live="polite"></span>
-              </div>
-
-
-              <!-- ======== SECTION B: HOW TO REACH YOU ========
-                   Radio buttons live in a <fieldset> + <legend> so screen readers
-                   announce the question once, then each option. -->
-              <div class="form-group form-group--full">
-                <fieldset id="contact-method-group"
-                          style="border: 0; margin: 0; padding: 0; min-width: 0;"
-                          aria-describedby="hint-contact-method error-contact-method">
-                  <legend class="form-label" style="padding: 0;">
-                    Preferred Contact Method <span class="required-mark" aria-hidden="true">*</span>
-                  </legend>
-                  <div style="display: flex; flex-wrap: wrap; gap: 8px 28px;">
-                    <label style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px;">
-                      <input type="radio" id="contact-method-phone" name="contactMethod" value="phone" required>
-                      Phone call
-                    </label>
-                    <label style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px;">
-                      <input type="radio" id="contact-method-email" name="contactMethod" value="email" required>
-                      Email
-                    </label>
-                  </div>
-                  <span id="hint-contact-method" class="form-hint">Choose how our care coordinator should reach you.</span>
-                  <span id="error-contact-method" class="field-error" aria-live="polite"></span>
-                </fieldset>
-              </div>
-
-              <!-- Phone: required only if "Phone call" is chosen (rule lives in app.js) -->
-              <div class="form-group">
-                <label for="phone" class="form-label">Phone Number</label>
-                <input type="tel" id="phone" name="phone" class="form-control"
-                       autocomplete="tel" inputmode="tel" placeholder="(504) 555-0199"
-                       aria-describedby="hint-phone error-phone">
-                <span id="hint-phone" class="form-hint">Required if you prefer a phone call. 10 digits.</span>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  class="form-control"
+                  autocomplete="tel"
+                  placeholder="(504) 555-0199"
+                  required
+                  aria-required="true"
+                  aria-describedby="hint-phone error-phone"
+                >
+                <span id="hint-phone" class="form-hint">10-digit telephone number</span>
                 <span id="error-phone" class="field-error" aria-live="polite"></span>
               </div>
 
-              <!-- Email: required only if "Email" is chosen -->
-              <div class="form-group">
-                <label for="email" class="form-label">Email Address</label>
-                <input type="email" id="email" name="email" class="form-control"
-                       autocomplete="email" placeholder="patient@example.com"
-                       aria-describedby="hint-email error-email">
-                <span id="hint-email" class="form-hint">Required if you prefer email.</span>
-                <span id="error-email" class="field-error" aria-live="polite"></span>
-              </div>
-
-
-              <!-- ======== SECTION C: SERVICE + SETTING ======== -->
+              <!-- Clinical Service + Care Setting -->
               <div class="form-group">
                 <label for="service-needed" class="form-label">
                   Primary Service Needed <span class="required-mark" aria-hidden="true">*</span>
                 </label>
-                <select id="service-needed" name="serviceNeeded" class="form-control"
-                        required aria-required="true" aria-describedby="error-service-needed">
+                <select
+                  id="service-needed"
+                  name="serviceNeeded"
+                  class="form-control"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-service-needed"
+                >
                   <option value="">-- Select a Clinical Service --</option>
                   <option value="wound">Advanced Wound Care</option>
                   <option value="primary">Primary Care</option>
@@ -435,10 +380,16 @@
                 <label for="care-setting" class="form-label">
                   Preferred Care Setting <span class="required-mark" aria-hidden="true">*</span>
                 </label>
-                <select id="care-setting" name="careSetting" class="form-control"
-                        required aria-required="true" aria-describedby="error-care-setting">
+                <select
+                  id="care-setting"
+                  name="careSetting"
+                  class="form-control"
+                  required
+                  aria-required="true"
+                  aria-describedby="error-care-setting"
+                >
                   <option value="">-- Select In-Clinic or Home Visit --</option>
-                  <option value="clinic">In-Clinic Visit (Algiers)</option>
+                  <option value="clinic">In-Clinic Visit (4480 General De Gaulle Dr, Suite 107, Algiers)</option>
                   <option value="home-orleans">Home-Based Visit — Orleans Parish</option>
                   <option value="home-jefferson">Home-Based Visit — Jefferson Parish</option>
                   <option value="home-plaquemines">Home-Based Visit — Plaquemines Parish</option>
@@ -447,9 +398,7 @@
                 <span id="error-care-setting" class="field-error" aria-live="polite"></span>
               </div>
 
-
-              <!-- ======== SECTION D: INSURANCE (all optional) ========
-                   Kept to the minimum needed for a first call. -->
+              <!-- Insurance Information (Optional) -->
               <div class="form-group form-group--full">
                 <fieldset style="border: 0; margin: 0; padding: 0; min-width: 0;"
                           aria-describedby="hint-insurance">
@@ -479,52 +428,39 @@
                              autocomplete="off" aria-describedby="hint-insurance-carrier">
                       <span id="hint-insurance-carrier" class="form-hint">As printed on the front of your card.</span>
                     </div>
-
-                    <!-- MEMBER ID: intentionally left out.
-                         A member ID is protected health information. Uncomment this
-                         block ONLY after the form posts to a HIPAA-appropriate endpoint
-                         covered by a signed BAA.
-
-                    <div class="form-group form-group--full">
-                      <label for="insurance-member-id" class="form-label">Member ID</label>
-                      <input type="text" id="insurance-member-id" name="insuranceMemberId"
-                             class="form-control" autocomplete="off">
-                    </div>
-                    -->
                   </div>
                 </fieldset>
               </div>
 
-
-              <!-- ======== SECTION E: NOTES ======== -->
+              <!-- Notes -->
               <div class="form-group form-group--full">
                 <label for="notes" class="form-label">Brief Reason for Visit or Referral Notes (Optional)</label>
-                <textarea id="notes" name="notes" class="form-control" aria-describedby="hint-notes"
-                          placeholder="Share preferred appointment days, mobility needs, or general care goals..."></textarea>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  class="form-control"
+                  aria-describedby="hint-notes"
+                  placeholder="Share preferred appointment days, mobility needs, or general care goals..."
+                ></textarea>
                 <span id="hint-notes" class="form-hint">Please avoid including sensitive Social Security numbers in this initial message.</span>
               </div>
+            </div>
 
-            </div><!-- /.form-grid -->
-
-            <!-- id lets app.js disable the button while sending -->
             <button type="submit" id="form-submit-btn" class="btn btn--gold"
                     style="width: 100%; border-color: var(--bg-obsidian);">
               Submit Appointment Request
             </button>
 
-            <!-- Trust line: says where the request goes, and links to the storage checker -->
             <p class="form-hint" style="margin-top: 14px;">
-              Your request goes to our care coordination team, who will reach you by the contact method you chose.
+              Your request goes to our care coordination team, who will reach you by phone.
               <button type="button" class="link-button" data-privacy-open>See what this site stores on your device</button>.
             </p>
           </form>
         </div>
-        <!-- ===== /RIGHT COLUMN ===== -->
 
-      </div><!-- /.container.split-grid -->
+      </div>
     </section>
   </main>
-
 
   <!-- ======================================================================
        SITE FOOTER
@@ -546,7 +482,6 @@
             <li><a href="about.html">About Our Clinic</a></li>
             <li><a href="services.html">Clinical Services</a></li>
             <li><a href="contact.html">Contact &amp; Referrals</a></li>
-            <!-- NEW: reopens the privacy / storage notice from any page -->
             <li><button type="button" class="link-button" data-privacy-open>Privacy &amp; Storage</button></li>
           </ul>
         </div>
@@ -582,8 +517,6 @@
     </div>
   </footer>
 
-  <!-- Loaded last so everything above exists. Folder name is case-sensitive on
-       most servers: make sure it really is "JS" and not "js". -->
   <script src="JS/app.js"></script>
 </body>
 </html>

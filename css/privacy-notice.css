@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Magnolia Bark Clinic — Accessible Privacy & Live Storage Notice
+   ========================================================================== */
+
+.privacy-notice {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
+  background-color: var(--bg-obsidian);
+  color: var(--text-on-dark);
+  border-top: 3px solid var(--gold-luminous);
+  box-shadow: 0 -10px 30px rgba(11, 11, 12, 0.35);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.privacy-notice[hidden] {
+  display: none !important;
+}
+
+.privacy-notice__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 22px 24px;
+}
+
+.privacy-notice__title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--gold-luminous);
+  margin: 0 0 8px;
+}
+
+.privacy-notice__text {
+  color: var(--text-on-dark-muted);
+  font-size: 0.96rem;
+  margin: 0 0 16px;
+  max-width: 74ch;
+}
+
+.privacy-notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Inline button styled like a link (works on both light and dark surfaces) */
+.link-button {
+  background: none;
+  border: 0;
+  padding: 6px 2px;
+  min-height: 40px;
+  font-family: var(--font-sans);
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--gold-burnished);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}
+
+.link-button:hover {
+  color: var(--gold-burnished-dark);
+}
+
+.privacy-notice .link-button,
+.site-footer .link-button {
+  color: var(--gold-luminous);
+}
+
+.privacy-notice .link-button:hover,
+.site-footer .link-button:hover {
+  color: var(--gold-luminous-hover);
+}
+
+.privacy-notice :focus-visible {
+  outline: 3px solid var(--gold-luminous);
+  outline-offset: 3px;
+}
+
+/* Expandable Live Storage Checker Panel */
+.privacy-notice__details {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-dark);
+}
+
+.privacy-notice__details[hidden] {
+  display: none !important;
+}
+
+.privacy-notice__status {
+  color: var(--text-on-dark);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 0 0 12px;
+}
+
+.privacy-notice__subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--gold-luminous);
+  margin: 0 0 8px;
+}
+
+.privacy-notice__list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--text-on-dark-muted);
+  display: grid;
+  gap: 6px;
+  font-size: 0.94rem;
+}
+
+.privacy-notice__clear {
+  background-color: transparent;
+  color: var(--gold-luminous);
+  border: 2px solid var(--gold-luminous);
+}
+
+.privacy-notice__clear:hover {
+  background-color: rgba(229, 193, 88, 0.14);
+  color: var(--gold-luminous-hover);
+}
+
+.privacy-notice__fineprint {
+  color: var(--text-on-dark-muted);
+  font-size: 0.85rem;
+  margin: 12px 0 0;
+  max-width: 72ch;
+}
