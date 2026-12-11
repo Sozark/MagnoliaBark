@@ -1394,3 +1394,26 @@ textarea.form-control {
   font-size: 0.9rem;
   color: var(--text-on-dark-muted);
 }
+
+/* Contact page: side by side on desktop, stacked on phones */
+.split-grid--contact {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+}
+
+@media (max-width: 860px) {
+  .split-grid--contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Grid children can't shrink below their content by default, so long words or wide inputs push the page wider */
+.split-grid > * {
+  min-width: 0;
+}
+
+/* Safety net so one stray element can't make the whole page scroll sideways */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
